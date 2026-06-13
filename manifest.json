@@ -1,0 +1,15 @@
+{
+  "name": "院長への報告フォーム",
+  "short_name": "報告フォーム",
+  "description": "歯科医院スタッフ用・結論から伝える院長報告アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f5f0",
+  "theme_color": "#1D9E75",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

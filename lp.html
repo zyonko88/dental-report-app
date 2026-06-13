@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>院長への報告フォーム | 歯科スタッフ専用アプリ</title>
+<style>
+:root {
+  --green: #1D9E75;
+  --green-dark: #0F6E56;
+  --green-light: #E8F8F2;
+  --green-mid: #5DCAA5;
+  --red: #E24B4A;
+  --red-light: #FFF0F0;
+  --teal: #0E9F8E;
+  --text: #1a1a1a;
+  --muted: #555;
+  --hint: #888;
+  --bg: #FAFAF7;
+  --white: #ffffff;
+  --border: #E8E8E2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+img { max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ─ NAV ─ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo { font-size: 14px; font-weight: 700; color: var(--green-dark); display: flex; align-items: center; gap: 7px; }
+.nav-cta {
+  background: var(--green); color: #fff;
+  padding: 8px 18px; border-radius: 22px;
+  font-size: 13px; font-weight: 700;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--green-dark); }
+
+/* ─ HERO ─ */
+.hero {
+  background: linear-gradient(160deg, #F0FAF6 0%, #E4F7EF 40%, #FFF8F0 100%);
+  padding: 5rem 1.5rem 4rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29,158,117,0.08) 0%, transparent 70%);
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: var(--green-light); color: var(--green-dark);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-size: clamp(24px, 6vw, 40px);
+  font-weight: 800; line-height: 1.3;
+  color: var(--text); margin-bottom: 1rem;
+}
+.hero h1 em {
+  font-style: normal; color: var(--green);
+  border-bottom: 3px solid var(--green-mid);
+}
+.hero-sub {
+  font-size: clamp(14px, 3.5vw, 17px);
+  color: var(--muted); max-width: 480px; margin: 0 auto 2rem;
+  line-height: 1.75;
+}
+.hero-cta {
+  display: inline-block;
+  background: var(--green); color: #fff;
+  padding: 16px 36px; border-radius: 50px;
+  font-size: 16px; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(29,158,117,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(29,158,117,0.4); }
+.hero-note { font-size: 12px; color: var(--hint); margin-top: 10px; }
+
+/* phone mockup */
+.hero-phone {
+  margin: 3rem auto 0; max-width: 300px;
+  background: #fff; border-radius: 36px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 0 0 8px #e8e8e0;
+  overflow: hidden; border: 1px solid #e0e0d8;
+}
+.phone-bar {
+  background: var(--green); height: 44px;
+  display: flex; align-items: center; padding: 0 16px; gap: 8px;
+}
+.phone-bar-icon { font-size: 16px; }
+.phone-bar-title { font-size: 13px; font-weight: 700; color: #fff; }
+.phone-body { padding: 14px; }
+.phone-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.phone-chip {
+  padding: 5px 10px; border-radius: 16px; font-size: 11px; font-weight: 700;
+  border: 1.5px solid #e0e0da; color: #888; background: #fafaf8;
+}
+.phone-chip.sel { background: #E1F5EE; color: #0F6E56; border-color: #5DCAA5; }
+.phone-chip.red.sel { background: #FCEBEB; color: #A32D2D; border-color: #E24B4A; }
+.phone-label { font-size: 10px; font-weight: 700; color: #aaa; margin: 8px 0 5px; }
+.phone-input {
+  background: #fafaf8; border: 1px solid #e0e0da; border-radius: 8px;
+  padding: 8px 10px; font-size: 12px; color: #555; width: 100%;
+}
+.phone-btn {
+  margin-top: 10px; width: 100%;
+  background: var(--green); color: #fff;
+  border-radius: 10px; padding: 11px; font-size: 13px; font-weight: 700; text-align: center;
+}
+
+/* ─ PROBLEM ─ */
+.section { padding: 4rem 1.5rem; }
+.section-center { text-align: center; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--green-dark); background: var(--green-light);
+  padding: 4px 12px; border-radius: 16px; margin-bottom: 0.8rem;
+}
+.section-title {
+  font-size: clamp(20px, 5vw, 30px); font-weight: 800; line-height: 1.35;
+  margin-bottom: 1rem;
+}
+.section-sub { font-size: 15px; color: var(--muted); max-width: 480px; margin: 0 auto; }
+
+.problem-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px; margin-top: 2.5rem; max-width: 760px; margin-left: auto; margin-right: auto;
+}
+.problem-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.5rem; position: relative;
+}
+.problem-card::before {
+  content: '😰'; font-size: 26px; display: block; margin-bottom: 10px;
+}
+.problem-card:nth-child(2)::before { content: '😓'; }
+.problem-card:nth-child(3)::before { content: '😖'; }
+.problem-title { font-size: 15px; font-weight: 700; color: #c0392b; margin-bottom: 6px; }
+.problem-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ─ SOLUTION ─ */
+.solution-bg {
+  background: linear-gradient(135deg, #F0FAF6 0%, #E8F8F2 100%);
+  padding: 4rem 1.5rem;
+}
+.feature-list { max-width: 620px; margin: 2.5rem auto 0; display: flex; flex-direction: column; gap: 16px; }
+.feature-item {
+  background: #fff; border-radius: 16px; padding: 1.25rem 1.5rem;
+  display: flex; gap: 14px; align-items: flex-start;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--green-light); display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.feature-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.feature-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ─ FLOW ─ */
+.flow-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px; margin-top: 2.5rem; max-width: 720px; margin-left: auto; margin-right: auto;
+  align-items: start;
+}
+.flow-step { text-align: center; padding: 1rem; }
+.flow-num {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 18px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+}
+.flow-icon { font-size: 28px; margin-bottom: 8px; }
+.flow-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.flow-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.flow-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--green-mid); padding-top: 22px;
+}
+
+/* ─ REPORT PREVIEW ─ */
+.preview-wrap {
+  max-width: 480px; margin: 2.5rem auto 0;
+  background: #fff; border: 2px solid var(--green-mid);
+  border-radius: 18px; padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(29,158,117,0.12);
+}
+.preview-badges { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.preview-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 14px;
+}
+.badge-red { background: #FCEBEB; color: #A32D2D; }
+.badge-blue { background: #E6F1FB; color: #185FA5; }
+.preview-loc { font-size: 13px; color: #777; margin-bottom: 6px; font-weight: 600; }
+.preview-main { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.5; margin-bottom: 14px; }
+.preview-divider { border: none; border-top: 1px solid #eee; margin: 12px 0; }
+.preview-tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 10px; margin-bottom: 6px;
+}
+.tag-pain  { background: #FCEBEB; color: #A32D2D; }
+.tag-req   { background: #FAEEDA; color: #854F0B; }
+.tag-chief { background: #E6F1FB; color: #185FA5; }
+.tag-todo  { background: #EAF3DE; color: #3B6D11; }
+.preview-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.preview-pill {
+  font-size: 12px; padding: 3px 10px; border-radius: 12px;
+  font-weight: 700; background: #FCEBEB; color: #A32D2D;
+}
+.preview-body { font-size: 14px; color: #333; line-height: 1.7; }
+
+/* ─ VOICE ─ */
+.voice-bg { background: #fff; padding: 4rem 1.5rem; }
+.voice-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px; margin-top: 2.5rem; max-width: 760px; margin-left: auto; margin-right: auto;
+}
+.voice-card {
+  background: var(--bg); border-radius: 16px; padding: 1.5rem;
+  position: relative;
+}
+.voice-card::before {
+  content: '"'; font-size: 48px; color: var(--green-mid);
+  position: absolute; top: 8px; left: 14px; line-height: 1; font-family: Georgia, serif;
+}
+.voice-text { font-size: 14px; color: var(--text); line-height: 1.75; padding-top: 20px; }
+.voice-author { font-size: 12px; color: var(--hint); margin-top: 10px; font-weight: 600; }
+
+/* ─ INSTALL ─ */
+.install-bg {
+  background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 50%, #5DCAA5 100%);
+  padding: 4.5rem 1.5rem; text-align: center;
+}
+.install-title { font-size: clamp(22px, 5vw, 32px); font-weight: 800; color: #fff; margin-bottom: 0.8rem; line-height: 1.35; }
+.install-sub { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 2rem; line-height: 1.7; }
+.install-steps {
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 360px; margin: 0 auto 2.5rem; text-align: left;
+}
+.install-step {
+  background: rgba(255,255,255,0.15); border-radius: 12px;
+  padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+  color: #fff; font-size: 14px;
+}
+.install-step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.25); font-weight: 800; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.install-cta {
+  display: inline-block;
+  background: #fff; color: var(--green-dark);
+  padding: 16px 40px; border-radius: 50px;
+  font-size: 16px; font-weight: 800;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+.install-cta:hover { transform: translateY(-2px); }
+.install-note { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 12px; }
+
+/* ─ FOOTER ─ */
+footer {
+  background: #1a1a1a; color: #aaa;
+  text-align: center; padding: 2rem 1rem;
+  font-size: 12px; line-height: 1.8;
+}
+.footer-logo { font-size: 15px; font-weight: 700; color: var(--green-mid); margin-bottom: 6px; }
+
+/* ─ Responsive ─ */
+@media (max-width: 600px) {
+  .flow-arrow { display: none; }
+  .flow-steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>📋</span>
+    <span>院長報告フォーム</span>
+  </div>
+  <a href="./index.html" class="nav-cta">アプリを開く →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🦷 歯科スタッフ専用アプリ</div>
+  <h1>
+    「結論から」伝えることが<br>
+    <em>もっと簡単</em>に。
+  </h1>
+  <p class="hero-sub">
+    院長が欲しい情報を、欲しい順番で。<br>
+    選ぶだけで報告書が自動で完成します。
+  </p>
+  <a href="./index.html" class="hero-cta">無料で使ってみる →</a>
+  <p class="hero-note">インストール不要・オフラインでも動作</p>
+
+  <!-- phone mockup -->
+  <div class="hero-phone">
+    <div class="phone-bar">
+      <span class="phone-bar-icon">📋</span>
+      <span class="phone-bar-title">院長への報告フォーム</span>
+    </div>
+    <div class="phone-body">
+      <div class="phone-label">チェア番号</div>
+      <div class="phone-chip-row">
+        <span class="phone-chip">1番</span>
+        <span class="phone-chip">2番</span>
+        <span class="phone-chip sel">3番</span>
+        <span class="phone-chip">4番</span>
+      </div>
+      <div class="phone-label">今の痛みの状態</div>
+      <div class="phone-chip-row">
+        <span class="phone-chip red sel">😣 今も痛い</span>
+        <span class="phone-chip">〜 波がある</span>
+        <span class="phone-chip">😌 今は痛くない</span>
+      </div>
+      <div class="phone-label">必要な対応者</div>
+      <div class="phone-chip-row">
+        <span class="phone-chip red sel">🦷 歯科医師が必要</span>
+        <span class="phone-chip">💬 カウンセラーで可</span>
+      </div>
+      <div class="phone-btn">院長向け報告書を作成する</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section section-center">
+  <span class="section-eyebrow">こんなお悩みはありませんか？</span>
+  <h2 class="section-title">報告がうまく伝わらない<br>と感じていませんか</h2>
+  <p class="section-sub">忙しい院長先生は、まず結論を知りたがっています。でも、つい感情や経緯から話してしまう……そんな経験はありませんか？</p>
+
+  <div class="problem-cards">
+    <div class="problem-card">
+      <div class="problem-title">何から話せばいいかわからない</div>
+      <div class="problem-body">患者さんの様子を伝えたいけれど、どこから話し始めればいいか迷ってしまう。</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-title">院長に「結論から言って」と言われた</div>
+      <div class="problem-body">大事なことを伝えているつもりなのに、報告のしかたがうまくいかない。</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-title">緊急度や痛みの種類を正確に伝えられない</div>
+      <div class="problem-body">「今も痛いのか」「噛んだときだけか」など、詳しく聞かれると答えられない。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-bg section-center">
+  <span class="section-eyebrow">解決策</span>
+  <h2 class="section-title">選ぶだけで、<br>プロの報告書が完成する</h2>
+  <p class="section-sub">文章を考える必要はありません。ボタンを選んでいくだけで、院長が求める「結論から始まる報告書」が自動で作られます。</p>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <div class="feature-icon">🎯</div>
+      <div>
+        <div class="feature-title">最重要情報が自動で冒頭に</div>
+        <div class="feature-body">「一言でまとめると」と入力した内容が報告書の一番上に来ます。院長が最初に見る情報を整理できます。</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🩺</div>
+      <div>
+        <div class="feature-title">痛みの種類を正確に報告</div>
+        <div class="feature-body">「今も痛い」「噛んだ時だけ」「ズキズキ自発痛」など、ボタンを選ぶだけで痛みの状態が正確に伝わります。</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🦷</div>
+      <div>
+        <div class="feature-title">「歯科医師が必要か」を一目で</div>
+        <div class="feature-body">院長がすぐ動くべきか、カウンセラーで対応できるかを選ぶだけ。院長が判断に迷う時間をなくします。</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📍</div>
+      <div>
+        <div class="feature-title">チェア番号で場所もすぐわかる</div>
+        <div class="feature-body">1〜4番チェアをワンタップで選択。「どこの患者さんか」が報告書の冒頭に表示されます。</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📋</div>
+      <div>
+        <div class="feature-title">LINEやチャットにそのままコピー</div>
+        <div class="feature-body">完成した報告書は「テキストをコピー」ボタン1つでコピーでき、院長へすぐ送れます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section section-center">
+  <span class="section-eyebrow">使い方</span>
+  <h2 class="section-title">たった3ステップ</h2>
+  <p class="section-sub">難しい操作は一切ありません。ボタンを押して、入力して、送るだけ。</p>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-icon">👆</div>
+      <div class="flow-title">ボタンを選ぶ</div>
+      <div class="flow-body">チェア番号・痛みの状態・対応者・緊急度を選択するだけ</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-icon">✍️</div>
+      <div class="flow-title">一言入力する</div>
+      <div class="flow-body">「今すぐ伝えること」と患者さんの言葉を短く入力するだけ</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-icon">📨</div>
+      <div class="flow-title">報告書が完成</div>
+      <div class="flow-body">結論から始まる報告書が自動生成。コピーして院長へ送信</div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT PREVIEW -->
+<section class="solution-bg section-center">
+  <span class="section-eyebrow">完成イメージ</span>
+  <h2 class="section-title">こんな報告書が自動で完成</h2>
+  <p class="section-sub">院長が見たい情報が、見たい順番に並んでいます。</p>
+
+  <div class="preview-wrap">
+    <div class="preview-badges">
+      <span class="preview-badge badge-red">🔴 今すぐ対応が必要</span>
+      <span class="preview-badge badge-blue">🦷 歯科医師が必要</span>
+    </div>
+    <div class="preview-loc">📍 3番チェア　田中様</div>
+    <div class="preview-main">処置中に患者様が強い痛みを訴えています</div>
+    <hr class="preview-divider">
+    <span class="preview-tag tag-pain">痛みの状態</span>
+    <div class="preview-pills">
+      <span class="preview-pill">今も痛い</span>
+      <span class="preview-pill">噛んだ時</span>
+      <span class="preview-pill">触ると痛い</span>
+    </div>
+    <hr class="preview-divider">
+    <span class="preview-tag tag-req">患者さんの希望</span>
+    <div class="preview-body">今すぐ痛みを取ってほしい</div>
+    <hr class="preview-divider">
+    <span class="preview-tag tag-chief">患者さんの主訴（本人の言葉）</span>
+    <div class="preview-body">「さっきから右下がズキズキして、触ると飛び上がるくらい痛い」とおっしゃっています</div>
+    <hr class="preview-divider">
+    <span class="preview-tag tag-todo">本日すべきこと・確認事項</span>
+    <div class="preview-body">今日予定していた補綴処置を変更するか、院長に判断していただきたいです</div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section class="voice-bg section-center">
+  <span class="section-eyebrow">スタッフの声</span>
+  <h2 class="section-title">使ってみてどうでしたか？</h2>
+
+  <div class="voice-cards">
+    <div class="voice-card">
+      <p class="voice-text">報告するとき「何から言えばいいか」でいつも頭が真っ白になっていました。このアプリを使ったら、ボタンを選ぶだけで自然と結論から話せるようになりました。</p>
+      <p class="voice-author">歯科衛生士 20代</p>
+    </div>
+    <div class="voice-card">
+      <p class="voice-text">院長から「痛みの種類は？」と聞き返されることが多かったけれど、このフォームで先に選んでおくので、もう聞き返されなくなりました。</p>
+      <p class="voice-author">歯科助手 30代</p>
+    </div>
+    <div class="voice-card">
+      <p class="voice-text">緊急度と対応者を最初に選ぶ仕組みが特に良かったです。院長もすぐ「わかった、すぐ行く」と動いてくれるようになりました。</p>
+      <p class="voice-author">受付スタッフ 20代</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="install-bg">
+  <h2 class="install-title">今すぐ、スマホのホーム画面に追加しよう</h2>
+  <p class="install-sub">インストール不要。<br>ブラウザで開くだけで、すぐ使えます。</p>
+
+  <div class="install-steps">
+    <div class="install-step">
+      <div class="install-step-num">1</div>
+      <span>Safariで「アプリを開く」をタップ</span>
+    </div>
+    <div class="install-step">
+      <div class="install-step-num">2</div>
+      <span>画面下の「共有ボタン」をタップ</span>
+    </div>
+    <div class="install-step">
+      <div class="install-step-num">3</div>
+      <span>「ホーム画面に追加」を選ぶ</span>
+    </div>
+    <div class="install-step">
+      <div class="install-step-num">4</div>
+      <span>アイコンが追加されて完成 🎉</span>
+    </div>
+  </div>
+
+  <a href="./index.html" class="install-cta">アプリを開く →</a>
+  <p class="install-note">Wi-Fi環境・オフラインどちらでも動作します</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">📋 院長への報告フォーム</div>
+  <p>歯科スタッフ専用 院長報告アプリ</p>
+  <p style="margin-top:4px;">© 2026 Dental Report App. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

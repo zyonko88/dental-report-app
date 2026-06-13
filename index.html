@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1D9E75">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="報告フォーム">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>院長への報告フォーム</title>
+<style>
+:root {
+  --green: #1D9E75;
+  --green-dark: #0F6E56;
+  --green-light: #E1F5EE;
+  --green-mid: #5DCAA5;
+  --red: #E24B4A;
+  --red-light: #FCEBEB;
+  --red-dark: #A32D2D;
+  --amber-light: #FAEEDA;
+  --amber-dark: #854F0B;
+  --blue-light: #E6F1FB;
+  --blue-dark: #185FA5;
+  --gray-light: #F0F0EA;
+  --gray-dark: #5F5E5A;
+  --bg: #f5f5f0;
+  --card: #ffffff;
+  --border: #e5e5e0;
+  --border2: #e0e0da;
+  --text: #1a1a1a;
+  --muted: #666666;
+  --hint: #888888;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ── Header ── */
+.app-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--green);
+  padding: 0.75rem 1rem;
+  padding-top: calc(0.75rem + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.app-header h1 { font-size: 16px; font-weight: 600; color: #fff; }
+.header-icon { font-size: 20px; }
+
+/* ── Progress bar ── */
+.progress-bar {
+  height: 3px; background: var(--border);
+  display: flex; gap: 3px; padding: 0 1rem;
+  background: var(--green-dark);
+}
+.progress-seg {
+  flex: 1; height: 3px; background: rgba(255,255,255,0.3); border-radius: 2px;
+  transition: background 0.3s;
+}
+.progress-seg.done { background: #fff; }
+
+/* ── Scroll area ── */
+.scroll-area { padding: 1rem; padding-bottom: 6rem; }
+
+/* ── Cards ── */
+.step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 10px;
+}
+.step.urgent { border: 2px solid var(--red); background: #fffafa; }
+.step.responder-step { border: 2px solid #378ADD; background: #f6faff; }
+
+.step-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--green-light); color: var(--green-dark);
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.step-num.red { background: var(--red-light); color: var(--red-dark); }
+.step-num.blue { background: var(--blue-light); color: var(--blue-dark); }
+.step-label { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.step-hint { font-size: 12px; color: var(--hint); margin-top: 2px; line-height: 1.4; }
+
+.sub-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 12px 0 7px; letter-spacing: 0.02em; }
+.sub-label:first-of-type { margin-top: 0; }
+
+/* ── Inputs ── */
+textarea, input[type=text] {
+  width: 100%; font-family: inherit; font-size: 15px; color: var(--text);
+  background: #fafaf8; border: 1px solid var(--border2);
+  border-radius: 10px; padding: 10px 12px;
+  resize: none; line-height: 1.6;
+  -webkit-appearance: none;
+}
+textarea:focus, input[type=text]:focus {
+  outline: none; border-color: var(--green); background: #fff;
+  box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+}
+
+/* ── Chips ── */
+.chip-group { display: flex; gap: 7px; flex-wrap: wrap; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.chip label {
+  display: flex; align-items: center; gap: 5px;
+  padding: 8px 13px;
+  border: 1.5px solid var(--border2); border-radius: 22px;
+  font-size: 13px; color: #555; cursor: pointer;
+  background: #fafaf8; transition: all 0.15s;
+  user-select: none; -webkit-user-select: none;
+  white-space: nowrap;
+}
+.chip input:checked + label {
+  background: var(--green-light); color: var(--green-dark);
+  border-color: var(--green-mid); font-weight: 700;
+}
+.chip.red input:checked + label {
+  background: var(--red-light); color: var(--red-dark); border-color: var(--red);
+}
+.chip.blue input:checked + label {
+  background: var(--blue-light); color: var(--blue-dark); border-color: #378ADD;
+}
+
+/* ── Chair grid ── */
+.chair-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.chair-grid .chip label {
+  justify-content: center; padding: 10px 6px; border-radius: 10px;
+  font-size: 14px; font-weight: 700;
+}
+
+/* ── Bottom CTA ── */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+  background: var(--bg);
+  padding: 0.75rem 1rem;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+.btn-generate {
+  width: 100%; padding: 14px;
+  background: var(--green); color: #fff;
+  border: none; border-radius: 12px;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-generate:active { background: var(--green-dark); transform: scale(0.98); }
+
+/* ── Output ── */
+.output { display: none; }
+.output.visible { display: block; }
+
+.report-card {
+  background: var(--card);
+  border: 2px solid var(--green-mid);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 10px;
+}
+.report-section { margin-bottom: 14px; }
+.report-section:last-child { margin-bottom: 0; }
+.divider-line { border: none; border-top: 1px solid #eee; margin: 12px 0; }
+
+.report-tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 10px; margin-bottom: 6px; letter-spacing: 0.02em;
+}
+.tag-pain   { background: var(--red-light);   color: var(--red-dark); }
+.tag-resp   { background: var(--blue-light);   color: var(--blue-dark); }
+.tag-req    { background: var(--amber-light);  color: var(--amber-dark); }
+.tag-chief  { background: var(--blue-light);   color: var(--blue-dark); }
+.tag-todo   { background: #EAF3DE; color: #3B6D11; }
+.tag-note   { background: var(--gray-light);   color: var(--gray-dark); }
+
+.report-body { font-size: 14px; color: var(--text); line-height: 1.75; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700;
+  padding: 4px 11px; border-radius: 14px;
+}
+.badge-red   { background: var(--red-light);  color: var(--red-dark); }
+.badge-amber { background: var(--amber-light); color: var(--amber-dark); }
+.badge-green { background: var(--green-light); color: var(--green-dark); }
+.badge-blue  { background: var(--blue-light);  color: var(--blue-dark); }
+
+.location-row { font-size: 14px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.conclusion-text { font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.55; }
+
+.pain-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.pain-pill {
+  font-size: 12px; padding: 3px 10px; border-radius: 12px;
+  font-weight: 700; background: var(--red-light); color: var(--red-dark);
+}
+
+.btn-copy {
+  width: 100%; padding: 13px;
+  background: #fff; border: 1.5px solid var(--border2);
+  border-radius: 12px; font-size: 15px; color: #444;
+  cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  transition: background 0.15s;
+}
+.btn-copy:active { background: #f0f0ea; }
+.btn-reset {
+  width: 100%; padding: 11px; background: transparent; border: none;
+  font-size: 14px; color: var(--hint); cursor: pointer; font-family: inherit;
+  margin-top: 4px;
+}
+
+/* install banner */
+#install-banner {
+  display: none;
+  background: var(--green-light); border: 1px solid var(--green-mid);
+  border-radius: 12px; padding: 10px 14px; margin-bottom: 10px;
+  font-size: 13px; color: var(--green-dark);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+#install-banner button {
+  background: var(--green); color: #fff; border: none;
+  border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <span class="header-icon">📋</span>
+  <h1>院長への報告フォーム</h1>
+</div>
+
+<div class="progress-bar" id="progress-bar">
+  <div class="progress-seg" id="seg1"></div>
+  <div class="progress-seg" id="seg2"></div>
+  <div class="progress-seg" id="seg3"></div>
+  <div class="progress-seg" id="seg4"></div>
+  <div class="progress-seg" id="seg5"></div>
+  <div class="progress-seg" id="seg6"></div>
+</div>
+
+<div class="scroll-area">
+
+  <div id="form-area">
+
+    <div id="install-banner" style="display:none">
+      <span>📲 ホーム画面に追加するとアプリとして使えます</span>
+      <button id="install-btn">追加する</button>
+    </div>
+
+    <!-- 1. チェア・患者 -->
+    <div class="step" id="s1">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-label">チェア番号・患者さん</div>
+        </div>
+      </div>
+      <div class="sub-label">チェア番号</div>
+      <div class="chair-grid chip-group">
+        <div class="chip"><input type="radio" name="chair" id="c1" value="1番チェア"><label for="c1">1番</label></div>
+        <div class="chip"><input type="radio" name="chair" id="c2" value="2番チェア"><label for="c2">2番</label></div>
+        <div class="chip"><input type="radio" name="chair" id="c3" value="3番チェア"><label for="c3">3番</label></div>
+        <div class="chip"><input type="radio" name="chair" id="c4" value="4番チェア"><label for="c4">4番</label></div>
+        <div class="chip"><input type="radio" name="chair" id="c0" value="チェア外"><label for="c0">外</label></div>
+      </div>
+      <div class="sub-label">お名前（省略可）</div>
+      <input type="text" id="patient" placeholder="例：田中様">
+    </div>
+
+    <!-- 2. 最重要 -->
+    <div class="step urgent" id="s2">
+      <div class="step-header">
+        <div class="step-num red">2</div>
+        <div>
+          <div class="step-label">🔴 最重要：院長に今すぐ伝えること</div>
+          <div class="step-hint">これが報告書の冒頭になります</div>
+        </div>
+      </div>
+      <div class="sub-label">一言でまとめると</div>
+      <textarea id="conclusion" rows="2" placeholder="例：3番チェアの患者様が処置中に強い痛みを訴えています" oninput="updateProgress()"></textarea>
+
+      <div class="sub-label">今の痛みの状態</div>
+      <div class="chip-group">
+        <div class="chip red"><input type="radio" name="pain_now" id="pn1" value="今も痛い" onchange="updateProgress()"><label for="pn1">😣 今も痛い</label></div>
+        <div class="chip red"><input type="radio" name="pain_now" id="pn2" value="波がある（痛い時と痛くない時がある）" onchange="updateProgress()"><label for="pn2">〜 波がある</label></div>
+        <div class="chip"><input type="radio" name="pain_now" id="pn3" value="今は痛くない" onchange="updateProgress()"><label for="pn3">😌 今は痛くない</label></div>
+        <div class="chip"><input type="radio" name="pain_now" id="pn4" value="痛みなし" onchange="updateProgress()"><label for="pn4">痛みなし</label></div>
+      </div>
+
+      <div class="sub-label">痛みのタイミング（複数選択可）</div>
+      <div class="chip-group" id="pain-timing">
+        <div class="chip"><input type="checkbox" id="pt1" value="噛んだ時"><label for="pt1">噛んだ時</label></div>
+        <div class="chip"><input type="checkbox" id="pt2" value="冷たいものにしみる"><label for="pt2">冷たいもの</label></div>
+        <div class="chip"><input type="checkbox" id="pt3" value="温かいものにしみる"><label for="pt3">温かいもの</label></div>
+        <div class="chip"><input type="checkbox" id="pt4" value="触ると痛い"><label for="pt4">触ると痛い</label></div>
+        <div class="chip"><input type="checkbox" id="pt5" value="ズキズキ自発痛がある"><label for="pt5">ズキズキ（自発痛）</label></div>
+        <div class="chip"><input type="checkbox" id="pt6" value="腫れている"><label for="pt6">腫れている</label></div>
+        <div class="chip"><input type="checkbox" id="pt7" value="タイミング不明"><label for="pt7">不明</label></div>
+      </div>
+
+      <div class="sub-label">患者さんが今希望していること</div>
+      <div class="chip-group">
+        <div class="chip red"><input type="radio" name="pt_req" id="pr1" value="今すぐ痛みを取ってほしい"><label for="pr1">今すぐ痛みを取ってほしい</label></div>
+        <div class="chip red"><input type="radio" name="pt_req" id="pr2" value="原因を調べてほしい"><label for="pr2">原因を調べてほしい</label></div>
+        <div class="chip"><input type="radio" name="pt_req" id="pr3" value="今日の予定通りの処置を希望"><label for="pr3">予定通りの処置を希望</label></div>
+        <div class="chip"><input type="radio" name="pt_req" id="pr4" value="とりあえず相談したい"><label for="pr4">相談したい</label></div>
+        <div class="chip"><input type="radio" name="pt_req" id="pr5" value="（希望なし・確認中）"><label for="pr5">確認中</label></div>
+      </div>
+    </div>
+
+    <!-- 3. 対応者 -->
+    <div class="step responder-step" id="s3">
+      <div class="step-header">
+        <div class="step-num blue">3</div>
+        <div>
+          <div class="step-label">必要な対応者</div>
+          <div class="step-hint">院長が動くべきか、カウンセラーで対応できるかを選んでください</div>
+        </div>
+      </div>
+      <div class="chip-group">
+        <div class="chip red"><input type="radio" name="responder" id="rs1" value="歯科医師の対応が必要" onchange="updateProgress()"><label for="rs1">🦷 歯科医師が必要</label></div>
+        <div class="chip"><input type="radio" name="responder" id="rs2" value="カウンセラー対応で可能" onchange="updateProgress()"><label for="rs2">💬 カウンセラーで可</label></div>
+        <div class="chip blue"><input type="radio" name="responder" id="rs3" value="どちらか院長に判断してほしい" onchange="updateProgress()"><label for="rs3">どちらか判断してほしい</label></div>
+      </div>
+    </div>
+
+    <!-- 4. 緊急度 -->
+    <div class="step" id="s4">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div><div class="step-label">緊急度</div></div>
+      </div>
+      <div class="chip-group">
+        <div class="chip red"><input type="radio" name="priority" id="p1" value="high" onchange="updateProgress()"><label for="p1">🔴 今すぐ対応が必要</label></div>
+        <div class="chip"><input type="radio" name="priority" id="p2" value="mid" checked onchange="updateProgress()"><label for="p2">🟡 本日中に確認</label></div>
+        <div class="chip"><input type="radio" name="priority" id="p3" value="low" onchange="updateProgress()"><label for="p3">🟢 時間があるとき</label></div>
+      </div>
+    </div>
+
+    <!-- 5. 主訴 -->
+    <div class="step" id="s5">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-label">患者さんの主訴（言葉のまま）</div>
+          <div class="step-hint">患者さんが言ったことをそのまま記録</div>
+        </div>
+      </div>
+      <textarea id="complaint" rows="3" placeholder="例：「昨日から右上の奥歯が冷たいものにしみる。夜も痛くて眠れなかった」" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- 6. 本日すべきこと -->
+    <div class="step" id="s6">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-label">本日すべきこと・院長に決めてほしいこと</div>
+          <div class="step-hint">処置内容、確認事項、承認が必要なことなど</div>
+        </div>
+      </div>
+      <textarea id="todo" rows="3" placeholder="例：レントゲン追加撮影の可否／今日の予定処置を変更するか判断してほしい" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- 補足 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-num">+</div>
+        <div>
+          <div class="step-label">補足情報（あれば）</div>
+          <div class="step-hint">背景事情、前回の処置内容など</div>
+        </div>
+      </div>
+      <textarea id="notes" rows="3" placeholder="例：先月も同じ症状で来院。前回は経過観察でした。"></textarea>
+    </div>
+
+  </div><!-- /form-area -->
+
+  <!-- OUTPUT -->
+  <div class="output" id="output-area">
+    <div class="report-card">
+      <div class="report-section" id="out-top"></div>
+      <hr class="divider-line" id="div-pain">
+      <div class="report-section" id="out-pain"></div>
+      <hr class="divider-line" id="div-resp">
+      <div class="report-section" id="out-resp"></div>
+      <hr class="divider-line" id="div-req">
+      <div class="report-section" id="out-req"></div>
+      <hr class="divider-line" id="div-chief">
+      <div class="report-section" id="out-chief"></div>
+      <hr class="divider-line" id="div-todo">
+      <div class="report-section" id="out-todo"></div>
+      <div class="report-section" id="out-notes"></div>
+    </div>
+    <button class="btn-copy" onclick="copyReport()">📋 テキストをコピー</button>
+    <button class="btn-reset" onclick="reset()">↺ もう一度入力する</button>
+  </div>
+
+</div><!-- /scroll-area -->
+
+<div class="bottom-bar" id="bottom-bar">
+  <button class="btn-generate" onclick="generate()">院長向け報告書を作成する</button>
+</div>
+
+<script>
+// ── PWA Install ──
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').style.display = 'flex';
+});
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-banner').style.display = 'none';
+});
+
+// ── Service Worker ──
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// ── Progress ──
+function updateProgress() {
+  const filled = [
+    !!document.querySelector('input[name="chair"]:checked'),
+    !!document.getElementById('conclusion').value.trim(),
+    !!document.querySelector('input[name="pain_now"]:checked'),
+    !!document.querySelector('input[name="responder"]:checked'),
+    !!document.querySelector('input[name="priority"]:checked'),
+    !!document.getElementById('complaint').value.trim() || !!document.getElementById('todo').value.trim(),
+  ];
+  filled.forEach((done, i) => {
+    document.getElementById('seg' + (i + 1)).classList.toggle('done', done);
+  });
+}
+updateProgress();
+
+// ── Generate ──
+function generate() {
+  const patient    = document.getElementById('patient').value.trim();
+  const conclusion = document.getElementById('conclusion').value.trim();
+  const complaint  = document.getElementById('complaint').value.trim();
+  const todo       = document.getElementById('todo').value.trim();
+  const notes      = document.getElementById('notes').value.trim();
+  const priority   = document.querySelector('input[name="priority"]:checked').value;
+
+  const chairEl     = document.querySelector('input[name="chair"]:checked');
+  const chair       = chairEl ? chairEl.value : '';
+  const responderEl = document.querySelector('input[name="responder"]:checked');
+  const responder   = responderEl ? responderEl.value : '';
+  const painNowEl   = document.querySelector('input[name="pain_now"]:checked');
+  const painNow     = painNowEl ? painNowEl.value : '';
+  const ptReqEl     = document.querySelector('input[name="pt_req"]:checked');
+  const ptReq       = ptReqEl ? ptReqEl.value : '';
+  const timings     = Array.from(document.querySelectorAll('#pain-timing input:checked')).map(c => c.value);
+
+  if (!conclusion) {
+    alert('ステップ2の「一言でまとめると」を入力してください。');
+    return;
+  }
+
+  const pLabel = priority === 'high' ? '今すぐ対応が必要' : priority === 'mid' ? '本日中に確認' : '時間があるとき';
+  const pIcon  = priority === 'high' ? '🔴' : priority === 'mid' ? '🟡' : '🟢';
+  const pBadge = priority === 'high' ? 'badge-red' : priority === 'mid' ? 'badge-amber' : 'badge-green';
+
+  const respIsDoctor = responder === '歯科医師の対応が必要';
+  const respBadge = respIsDoctor ? 'badge-red' : responder ? 'badge-blue' : '';
+  const respIcon  = respIsDoctor ? '🦷' : '💬';
+
+  // TOP
+  let topHtml = `<div class="badge-row">
+    <span class="badge ${pBadge}">${pIcon} ${esc(pLabel)}</span>`;
+  if (responder) topHtml += `<span class="badge ${respBadge}">${respIcon} ${esc(responder)}</span>`;
+  topHtml += `</div>`;
+  let loc = [chair, patient].filter(Boolean).join('　');
+  if (loc) topHtml += `<div class="location-row">📍 ${esc(loc)}</div>`;
+  topHtml += `<div class="conclusion-text">${esc(conclusion)}</div>`;
+  set('out-top', topHtml);
+
+  // PAIN
+  let painHtml = '';
+  if (painNow || timings.length > 0) {
+    painHtml = `<span class="report-tag tag-pain">痛みの状態</span><div class="pain-pills">`;
+    if (painNow) painHtml += `<span class="pain-pill">${esc(painNow)}</span>`;
+    timings.forEach(t => { painHtml += `<span class="pain-pill">${esc(t)}</span>`; });
+    painHtml += `</div>`;
+  }
+  set('out-pain', painHtml);
+
+  // RESPONDER detail — only show in body if "どちらか判断" to flag it
+  const respHtml = '';
+  set('out-resp', respHtml);
+
+  // PATIENT REQUEST
+  const reqHtml = ptReq
+    ? `<span class="report-tag tag-req">患者さんの希望</span><div class="report-body">${esc(ptReq)}</div>`
+    : '';
+  set('out-req', reqHtml);
+
+  // CHIEF
+  const chiefHtml = complaint
+    ? `<span class="report-tag tag-chief">患者さんの主訴（本人の言葉）</span><div class="report-body">${esc(complaint)}</div>`
+    : '';
+  set('out-chief', chiefHtml);
+
+  // TODO
+  const todoHtml = todo
+    ? `<span class="report-tag tag-todo">本日すべきこと・確認事項</span><div class="report-body">${esc(todo)}</div>`
+    : '';
+  set('out-todo', todoHtml);
+
+  // NOTES
+  const notesHtml = notes
+    ? `<hr class="divider-line"><span class="report-tag tag-note">補足</span><div class="report-body">${esc(notes)}</div>`
+    : '';
+  set('out-notes', notesHtml);
+
+  showDiv('div-pain',  !!painHtml);
+  showDiv('div-resp',  false);
+  showDiv('div-req',   !!painHtml && !!reqHtml);
+  showDiv('div-chief', !!(painHtml || reqHtml) && !!chiefHtml);
+  showDiv('div-todo',  !!chiefHtml && !!todoHtml);
+
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('output-area').classList.add('visible');
+  document.getElementById('bottom-bar').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function set(id, html) { document.getElementById(id).innerHTML = html; }
+function showDiv(id, show) { document.getElementById(id).style.display = show ? 'block' : 'none'; }
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+// ── Copy ──
+function copyReport() {
+  const patient    = document.getElementById('patient').value.trim();
+  const conclusion = document.getElementById('conclusion').value.trim();
+  const complaint  = document.getElementById('complaint').value.trim();
+  const todo       = document.getElementById('todo').value.trim();
+  const notes      = document.getElementById('notes').value.trim();
+  const priority   = document.querySelector('input[name="priority"]:checked').value;
+  const chairEl    = document.querySelector('input[name="chair"]:checked');
+  const respEl     = document.querySelector('input[name="responder"]:checked');
+  const painNowEl  = document.querySelector('input[name="pain_now"]:checked');
+  const ptReqEl    = document.querySelector('input[name="pt_req"]:checked');
+  const timings    = Array.from(document.querySelectorAll('#pain-timing input:checked')).map(c => c.value);
+
+  const pLabel = priority === 'high' ? '【今すぐ対応が必要】' : priority === 'mid' ? '【本日中に確認】' : '【時間があるとき】';
+  const rLabel = respEl ? `【${respEl.value}】` : '';
+  let loc = [chairEl ? chairEl.value : '', patient].filter(Boolean).join('　');
+
+  let text = `${pLabel}${rLabel ? ' ' + rLabel : ''}\n`;
+  if (loc) text += `場所・対象：${loc}\n`;
+  text += `\n■ 結論\n${conclusion}\n`;
+
+  let painParts = [];
+  if (painNowEl) painParts.push(painNowEl.value);
+  if (timings.length) painParts.push('タイミング：' + timings.join('・'));
+  if (painParts.length) text += `\n■ 痛みの状態\n${painParts.join('　')}\n`;
+
+  if (ptReqEl)   text += `\n■ 患者さんの希望\n${ptReqEl.value}\n`;
+  if (complaint) text += `\n■ 患者さんの主訴（本人の言葉）\n${complaint}\n`;
+  if (todo)      text += `\n■ 本日すべきこと・確認事項\n${todo}\n`;
+  if (notes)     text += `\n■ 補足\n${notes}\n`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = '✓ コピーしました！';
+    setTimeout(() => { btn.textContent = '📋 テキストをコピー'; }, 2000);
+  }).catch(() => alert('コピーに失敗しました。手動でコピーしてください。'));
+}
+
+// ── Reset ──
+function reset() {
+  ['patient','conclusion','complaint','todo','notes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.querySelectorAll('input[type=radio], input[type=checkbox]').forEach(el => el.checked = false);
+  document.getElementById('p2').checked = true;
+  document.getElementById('form-area').style.display = 'block';
+  document.getElementById('output-area').classList.remove('visible');
+  document.getElementById('bottom-bar').style.display = 'block';
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
