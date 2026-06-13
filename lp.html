@@ -52,17 +52,24 @@ nav {
 
 /* ─ HERO ─ */
 .hero {
-  background: linear-gradient(160deg, #F0FAF6 0%, #E4F7EF 40%, #FFF8F0 100%);
-  padding: 5rem 1.5rem 4rem;
-  text-align: center;
   position: relative; overflow: hidden;
+  min-height: 560px;
+  display: flex; align-items: center;
 }
-.hero::before {
-  content: '';
-  position: absolute; top: -80px; right: -80px;
-  width: 320px; height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(29,158,117,0.08) 0%, transparent 70%);
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0.1) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 4rem 1.5rem 4rem;
+  max-width: 560px;
 }
 .hero-eyebrow {
   display: inline-block;
@@ -71,9 +78,9 @@ nav {
   padding: 5px 14px; border-radius: 20px; margin-bottom: 1.2rem;
 }
 .hero h1 {
-  font-size: clamp(24px, 6vw, 40px);
+  font-size: clamp(26px, 5vw, 44px);
   font-weight: 800; line-height: 1.3;
-  color: var(--text); margin-bottom: 1rem;
+  color: #0d2d4a; margin-bottom: 1rem;
 }
 .hero h1 em {
   font-style: normal; color: var(--green);
@@ -81,7 +88,7 @@ nav {
 }
 .hero-sub {
   font-size: clamp(14px, 3.5vw, 17px);
-  color: var(--muted); max-width: 480px; margin: 0 auto 2rem;
+  color: #444; max-width: 420px; margin: 0 0 2rem;
   line-height: 1.75;
 }
 .hero-cta {
@@ -93,7 +100,12 @@ nav {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(29,158,117,0.4); }
-.hero-note { font-size: 12px; color: var(--hint); margin-top: 10px; }
+.hero-note { font-size: 12px; color: #666; margin-top: 10px; }
+@media (max-width: 600px) {
+  .hero { min-height: auto; }
+  .hero-overlay { background: rgba(255,255,255,0.88); }
+  .hero-content { padding: 3rem 1.25rem; }
+}
 
 /* phone mockup */
 .hero-phone {
@@ -306,18 +318,27 @@ footer {
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-eyebrow">🦷 歯科スタッフ専用アプリ</div>
-  <h1>
-    「結論から」伝えることが<br>
-    <em>もっと簡単</em>に。
-  </h1>
-  <p class="hero-sub">
-    院長が欲しい情報を、欲しい順番で。<br>
-    選ぶだけで報告書が自動で完成します。
-  </p>
-  <a href="./index.html" class="hero-cta">無料で使ってみる →</a>
-  <p class="hero-note">インストール不要・オフラインでも動作</p>
+  <img src="./hero.jpg.png" alt="歯科スタッフと院長が報告しているシーン" class="hero-img">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🦷 歯科スタッフ専用アプリ</div>
+    <h1>
+      院長への報告、<br>
+      もっと早く、<br>
+      <em>もっと的確に。</em>
+    </h1>
+    <p class="hero-sub">
+      歯科衛生士・スタッフの報告を<br>
+      スムーズにする院内サポートアプリ
+    </p>
+    <a href="./index.html" class="hero-cta">無料で使ってみる →</a>
+    <p class="hero-note">インストール不要・オフラインでも動作</p>
+  </div>
+</section>
 
+<!-- PHONE MOCKUP SECTION -->
+<section style="background:linear-gradient(160deg,#F0FAF6 0%,#E4F7EF 100%); padding:3rem 1.5rem; text-align:center;">
+  <p style="font-size:13px; color:var(--green-dark); font-weight:700; margin-bottom:1.5rem; letter-spacing:0.04em;">📱 こんな画面で入力するだけ</p>
   <!-- phone mockup -->
   <div class="hero-phone">
     <div class="phone-bar">
@@ -346,6 +367,7 @@ footer {
       <div class="phone-btn">院長向け報告書を作成する</div>
     </div>
   </div>
+</section>
 </section>
 
 <!-- PROBLEM -->
