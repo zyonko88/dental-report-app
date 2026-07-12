@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>院長への報告フォーム | 歯科スタッフ専用アプリ</title>
+<title>院長への報告フォーム | “結論ファースト脳”に一発で伝わる歯科スタッフ専用アプリ</title>
+<meta name="description" content="院長は「結論ファースト脳」、現場は「共感ファースト脳」。すれ違う報告を、選ぶだけで“院長語”に翻訳する歯科スタッフ専用アプリ。">
+
 <style>
 :root {
   --green: #1D9E75;
@@ -298,10 +300,59 @@ footer {
 }
 .footer-logo { font-size: 15px; font-weight: 700; color: var(--green-mid); margin-bottom: 6px; }
 
+/* ─ BRAIN (男性脳 vs 女性脳) ─ */
+.brain-bg { background: #fff; padding: 4rem 1.5rem; }
+.brain-cards {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 16px; align-items: stretch;
+  max-width: 820px; margin: 2.5rem auto 0;
+}
+.brain-card {
+  border-radius: 20px; padding: 1.75rem 1.5rem;
+  text-align: left; position: relative; overflow: hidden;
+}
+.brain-card.male   { background: linear-gradient(160deg,#EAF2FB 0%,#DCE9F8 100%); border: 1.5px solid #B9D2F0; }
+.brain-card.female { background: linear-gradient(160deg,#FBEFF4 0%,#F8E2EC 100%); border: 1.5px solid #F0BDD2; }
+.brain-emoji { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+.brain-role  { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; padding: 3px 12px; border-radius: 14px; display: inline-block; margin-bottom: 10px; }
+.brain-card.male   .brain-role { background: #185FA5; color: #fff; }
+.brain-card.female .brain-role { background: #C2456F; color: #fff; }
+.brain-os { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.brain-card.male   .brain-os { color: #14548f; }
+.brain-card.female .brain-os { color: #a53360; }
+.brain-tagline { font-size: 12.5px; color: #555; margin-bottom: 16px; line-height: 1.6; }
+.brain-quotes { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.brain-quotes li {
+  background: rgba(255,255,255,0.75); border-radius: 10px;
+  padding: 8px 12px; font-size: 13px; font-weight: 600; color: #333; line-height: 1.5;
+}
+.brain-wants {
+  margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(0,0,0,0.12);
+  font-size: 12.5px; color: #444; line-height: 1.6;
+}
+.brain-wants b { color: #1a1a1a; }
+.brain-vs {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900; color: #999;
+  background: #fff; border: 2px solid #eee; border-radius: 50%;
+  width: 54px; height: 54px; align-self: center; flex-shrink: 0;
+}
+.brain-punch {
+  max-width: 640px; margin: 2.5rem auto 0; text-align: center;
+  background: linear-gradient(135deg,#F0FAF6 0%,#E8F8F2 100%);
+  border: 1.5px solid var(--green-mid); border-radius: 18px; padding: 1.75rem 1.5rem;
+}
+.brain-punch-icon { font-size: 34px; margin-bottom: 8px; }
+.brain-punch-title { font-size: 18px; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; line-height: 1.5; }
+.brain-punch-body { font-size: 14px; color: #444; line-height: 1.75; }
+.brain-disclaimer { font-size: 11px; color: #aaa; text-align: center; margin: 1.5rem auto 0; max-width: 600px; line-height: 1.6; }
+
 /* ─ Responsive ─ */
 @media (max-width: 600px) {
   .flow-arrow { display: none; }
   .flow-steps { grid-template-columns: 1fr; }
+  .brain-cards { grid-template-columns: 1fr; }
+  .brain-vs { width: 46px; height: 46px; margin: -4px auto; }
 }
 </style>
 </head>
@@ -323,16 +374,16 @@ footer {
   <div class="hero-content">
     <div class="hero-eyebrow">🦷 歯科スタッフ専用アプリ</div>
     <h1>
-      院長への報告、<br>
-      もっと早く、<br>
-      <em>もっと的確に。</em>
+      院長の脳は、<br>
+      <em>「で、結論は？」</em><br>
+      で出来ています。
     </h1>
     <p class="hero-sub">
-      歯科衛生士・スタッフの報告を<br>
-      スムーズにする院内サポートアプリ
+      現場の“共感ファースト脳”を、院長の“結論ファースト脳”へ。<br>
+      選ぶだけで報告が「院長語」に翻訳される、歯科スタッフ専用アプリ。
     </p>
     <a href="./index.html" class="hero-cta">無料で使ってみる →</a>
-    <p class="hero-note">インストール不要・オフラインでも動作</p>
+    <p class="hero-note">インストール不要・オフラインでも動作／もう「結論から！」と言われません</p>
   </div>
 </section>
 
@@ -368,42 +419,95 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- BRAIN: 男性脳 vs 女性脳 -->
+<section class="brain-bg section-center">
+  <span class="section-eyebrow">報告がすれ違う、たった1つの理由</span>
+  <h2 class="section-title">あなたのせいでも、<br>院長のせいでもありません。<br>ただ、脳の“OS”が違うだけ。</h2>
+  <p class="section-sub">医療機関の指示系統（院長・ドクター）は、たいてい「結論ファースト脳」で動いています。片や現場は「共感ファースト脳」。この2つ、実は使っている言語が違うんです。</p>
+
+  <div class="brain-cards">
+    <!-- 院長 -->
+    <div class="brain-card male">
+      <div class="brain-emoji">🧠♂️</div>
+      <span class="brain-role">院長・指示系統モード</span>
+      <div class="brain-os">結論ファーストOS</div>
+      <p class="brain-tagline">感情の前に、まず“答え”がほしい生き物。3秒で全体像を掴みたい。</p>
+      <ul class="brain-quotes">
+        <li>「で、結論は？」</li>
+        <li>「今すぐ？ 後でいい？」</li>
+        <li>「それ、俺が動くやつ？」</li>
+      </ul>
+      <div class="brain-wants">
+        欲しい順番：<br><b>結論 → 緊急度 → やること</b>
+      </div>
+    </div>
+
+    <div class="brain-vs">VS</div>
+
+    <!-- 現場スタッフ -->
+    <div class="brain-card female">
+      <div class="brain-emoji">🧠♀️</div>
+      <span class="brain-role">現場スタッフモード</span>
+      <div class="brain-os">共感ファーストOS</div>
+      <p class="brain-tagline">誰よりも患者さんの気持ちがわかる名探偵。情報の宝庫。ただし話は経緯から。</p>
+      <ul class="brain-quotes">
+        <li>「患者さん、すごく不安そうで…」</li>
+        <li>「さっきこんなことがあって…」</li>
+        <li>「私も心配になっちゃって…」</li>
+      </ul>
+      <div class="brain-wants">
+        得意な順番：<br><b>観察 → 共感 → 経緯 →（そして結論）</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="brain-punch">
+    <div class="brain-punch-icon">🔀</div>
+    <div class="brain-punch-title">このアプリは、2つの脳をつなぐ“通訳”です。</div>
+    <p class="brain-punch-body">
+      現場が集めた宝物のような情報を、院長の脳が一発で理解できる順番に並べ替える。<br>
+      共感力はそのまま、伝え方だけ“院長語”に翻訳。どちらの脳も、否定しません。
+    </p>
+  </div>
+
+  <p class="brain-disclaimer">※「男性脳・女性脳」はあくまで報告スタイルのたとえ話で、脳に性別はありません😉 大事なのは、相手のOSに合わせて伝えること。院長が女性でも、スタッフが男性でも、このアプリはちゃんと働きます。</p>
 </section>
 
 <!-- PROBLEM -->
 <section class="section section-center">
-  <span class="section-eyebrow">こんなお悩みはありませんか？</span>
-  <h2 class="section-title">報告がうまく伝わらない<br>と感じていませんか</h2>
-  <p class="section-sub">忙しい院長先生は、まず結論を知りたがっています。でも、つい感情や経緯から話してしまう……そんな経験はありませんか？</p>
+  <span class="section-eyebrow">こんなお悩み、ありますよね？</span>
+  <h2 class="section-title">「一生懸命伝えたのに、<br>なぜか刺さらない」問題</h2>
+  <p class="section-sub">忙しい院長の脳は、まず結論を知りたがっています。でも現場の脳は、つい経緯と気持ちから語り出す。この“時差”が、すれ違いの正体です。</p>
 
   <div class="problem-cards">
     <div class="problem-card">
-      <div class="problem-title">何から話せばいいかわからない</div>
-      <div class="problem-body">患者さんの様子を伝えたいけれど、どこから話し始めればいいか迷ってしまう。</div>
+      <div class="problem-title">経緯を話している途中で「で？」</div>
+      <div class="problem-body">丁寧に順を追って説明しているのに、院長の脳は3行目で結論を探し始める。まだ導入なんですけど…。</div>
     </div>
     <div class="problem-card">
-      <div class="problem-title">院長に「結論から言って」と言われた</div>
-      <div class="problem-body">大事なことを伝えているつもりなのに、報告のしかたがうまくいかない。</div>
+      <div class="problem-title">名言「結論から言って」を頂戴した</div>
+      <div class="problem-body">大事なことを伝えているつもりなのに、なぜか毎回この一言。悪気はない、ただOSが違うだけ。</div>
     </div>
     <div class="problem-card">
-      <div class="problem-title">緊急度や痛みの種類を正確に伝えられない</div>
-      <div class="problem-body">「今も痛いのか」「噛んだときだけか」など、詳しく聞かれると答えられない。</div>
+      <div class="problem-title">痛みの尋問タイムが始まる</div>
+      <div class="problem-body">「今も痛い？」「噛んだ時だけ？」「ズキズキ？」——質問の往復ラリーで、時間だけが過ぎていく。</div>
     </div>
   </div>
 </section>
 
 <!-- SOLUTION -->
 <section class="solution-bg section-center">
-  <span class="section-eyebrow">解決策</span>
-  <h2 class="section-title">選ぶだけで、<br>プロの報告書が完成する</h2>
-  <p class="section-sub">文章を考える必要はありません。ボタンを選んでいくだけで、院長が求める「結論から始まる報告書」が自動で作られます。</p>
+  <span class="section-eyebrow">解決策 ＝ 脳の翻訳機</span>
+  <h2 class="section-title">選ぶだけで、<br>“院長語”に自動翻訳。</h2>
+  <p class="section-sub">文章を考える必要はありません。ボタンを選んでいくだけで、結論ファースト脳がひと目で理解できる「結論から始まる報告書」が完成します。作文力ゼロでOK。</p>
 
   <div class="feature-list">
     <div class="feature-item">
       <div class="feature-icon">🎯</div>
       <div>
-        <div class="feature-title">最重要情報が自動で冒頭に</div>
-        <div class="feature-body">「一言でまとめると」と入力した内容が報告書の一番上に来ます。院長が最初に見る情報を整理できます。</div>
+        <div class="feature-title">結論が、問答無用で一番上に</div>
+        <div class="feature-body">「一言でまとめると」に入力した内容が報告書の最上部へ。院長の脳が最初に探す“答え”を、最初に置いておけます。「で？」を封じる先制パンチ。</div>
       </div>
     </div>
     <div class="feature-item">
@@ -440,8 +544,8 @@ footer {
 <!-- FLOW -->
 <section class="section section-center">
   <span class="section-eyebrow">使い方</span>
-  <h2 class="section-title">たった3ステップ</h2>
-  <p class="section-sub">難しい操作は一切ありません。ボタンを押して、入力して、送るだけ。</p>
+  <h2 class="section-title">翻訳はたった3ステップ</h2>
+  <p class="section-sub">難しい操作は一切ありません。ボタンを押して、一言入力して、送るだけ。共感ファースト脳のまま操作できます。</p>
 
   <div class="flow-steps">
     <div class="flow-step">
@@ -469,9 +573,9 @@ footer {
 
 <!-- REPORT PREVIEW -->
 <section class="solution-bg section-center">
-  <span class="section-eyebrow">完成イメージ</span>
-  <h2 class="section-title">こんな報告書が自動で完成</h2>
-  <p class="section-sub">院長が見たい情報が、見たい順番に並んでいます。</p>
+  <span class="section-eyebrow">翻訳後のイメージ</span>
+  <h2 class="section-title">院長語に翻訳すると、<br>こうなる。</h2>
+  <p class="section-sub">結論ファースト脳が見たい情報が、見たい順番にきっちり整列。読むより先に、状況が伝わります。</p>
 
   <div class="preview-wrap">
     <div class="preview-badges">
@@ -506,15 +610,15 @@ footer {
 
   <div class="voice-cards">
     <div class="voice-card">
-      <p class="voice-text">報告するとき「何から言えばいいか」でいつも頭が真っ白になっていました。このアプリを使ったら、ボタンを選ぶだけで自然と結論から話せるようになりました。</p>
+      <p class="voice-text">「で、結論は？」がもう口ぐせだった院長。このアプリで報告したら、初めて最後まで黙って聞いてくれました。翻訳ってすごい。</p>
       <p class="voice-author">歯科衛生士 20代</p>
     </div>
     <div class="voice-card">
-      <p class="voice-text">院長から「痛みの種類は？」と聞き返されることが多かったけれど、このフォームで先に選んでおくので、もう聞き返されなくなりました。</p>
+      <p class="voice-text">痛みの種類の“尋問ラリー”が本当に無くなりました。先に全部選んでおくので、院長が聞き返す前に答えが揃っている状態に。</p>
       <p class="voice-author">歯科助手 30代</p>
     </div>
     <div class="voice-card">
-      <p class="voice-text">緊急度と対応者を最初に選ぶ仕組みが特に良かったです。院長もすぐ「わかった、すぐ行く」と動いてくれるようになりました。</p>
+      <p class="voice-text">緊急度と対応者が冒頭にあると、院長の腰の上がり方が違う。「わかった、すぐ行く」までの体感速度が半分になりました。</p>
       <p class="voice-author">受付スタッフ 20代</p>
     </div>
   </div>
@@ -522,8 +626,8 @@ footer {
 
 <!-- INSTALL -->
 <section class="install-bg">
-  <h2 class="install-title">今すぐ、スマホのホーム画面に追加しよう</h2>
-  <p class="install-sub">インストール不要。<br>ブラウザで開くだけで、すぐ使えます。</p>
+  <h2 class="install-title">今日から、報告を“院長語”に。</h2>
+  <p class="install-sub">インストール不要。ブラウザで開くだけ。<br>次の「で、結論は？」が来る前に、ホーム画面へ。</p>
 
   <div class="install-steps">
     <div class="install-step">
